@@ -11,6 +11,8 @@ async function enviar() {}
 boton.addEventListener("click", enviar);*/
 //Si el botón del form es type=submit, tengo que poner el addEventListener al formulario y hacer que el evento(el submit) no se ejecute:
 formulario.addEventListener("submit", async(evento) => {
+    parrafo.textContent = "";
+    lista.textContent = "";
     evento.preventDefault();
     const cuerpo = new FormData(formulario);
     const r = await fetch('../api/ecoform.php', {
@@ -19,13 +21,19 @@ formulario.addEventListener("submit", async(evento) => {
     });
     const contenido =  await r.json();
     if(!r.ok){
-        parrafo.textContent = r.contenido.error
+        parrafo.textContent = contenido.error.mensaje;
+        const nuevoLiError = document.createElement("li");
+        nuevoLiError.textContent = contenido.error.campos.nombre;
+
+        lista.appendChild(nuevoLiError);
     } 
     else {
-        for(const dato of contenido.datos) {
-            const nuevoP = document.createElement("p");
-            nuevoP.textContent = dato;
-            lista.appendChild(nuevoP)
-        }
+            const nuevoLi = document.createElement("li");
+            nuevoLi.textContent = contenido.nombre;
+            const nuevoLi2 = document.createElement("li");
+            nuevoLi2.textContent = contenido.email;
+
+            lista.appendChild(nuevoLi);
+            lista.appendChild(nuevoLi2);
     };
 });

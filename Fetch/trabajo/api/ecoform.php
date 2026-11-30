@@ -9,7 +9,7 @@
     $datos['email'] = $_POST["email"];
     $contenido = validar_contacto($datos);
     if($contenido["nombre"] && $contenido['email']) {
-        echo json_encode(['ok' => true, "datos" => $contenido]);
+        echo json_encode(['ok' => true, "nombre" => $contenido['nombre'], "email" => $contenido["email"]]);
     }
     //No hay else porque validar contacto ya devuelve un error en caso de necesitarlo.
 
