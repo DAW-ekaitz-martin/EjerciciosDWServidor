@@ -16,6 +16,8 @@ boton.addEventListener("click", enviar);*/
 //Si el botón del form es type=submit, tengo que poner el addEventListener al formulario y hacer que el evento(el submit) no se ejecute:
 formulario.addEventListener("submit", async(evento) => {
     parrafo.textContent = "";
+    errorNombre.textContent = "";
+    errorEmail.textContent = "";
     lista.textContent = "";
     evento.preventDefault();
     const cuerpo = new FormData(formulario);
@@ -27,12 +29,13 @@ formulario.addEventListener("submit", async(evento) => {
     if(!r.ok){
         parrafo.textContent = contenido.error.mensaje;
         if(contenido.error.campos.nombre) {
+            if(contenido.error.campos.email) {
+                errorEmail.textContent = contenido.error.campos.email;
+            }
             errorNombre.textContent = contenido.error.campos.nombre;
         } else {
             errorEmail.textContent = contenido.error.campos.email;
         }
-
-        lista.appendChild(nuevoLiError);
     } 
     else {
             const nuevoLi = document.createElement("li");
