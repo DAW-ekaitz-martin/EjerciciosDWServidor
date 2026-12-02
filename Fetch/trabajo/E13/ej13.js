@@ -14,9 +14,14 @@ boton.addEventListener('click', async () => {
         pEstado.textContent = "Solicitud fallida"
     }
     const contenido = await r.json();
-    for(const tarea of contenido.tareas) {
-        const nuevaLinea = document.createElement('li');
-        nuevaLinea.textContent = tarea;
-        lista.appendChild(nuevaLinea);
+    if(contenido.tareas.length > 0) {
+        for(const tarea of contenido.tareas) {
+            const nuevaLinea = document.createElement('li');
+            nuevaLinea.textContent = tarea;
+            lista.appendChild(nuevaLinea);
+        }
+    } else {
+        pEstado.textContent = "La lista está vacía";
     }
+    
 })
