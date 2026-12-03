@@ -18,9 +18,8 @@ boton.addEventListener('click', async (evento) => {
             'titulo' : titulo,
         })
     });
-    const contenidoAniadir = await aniadir.json();
     if(!aniadir.ok) {
-        pError.textContent = contenidoAniadir.error.mensaje;
+        pError.textContent = contenido.error.mensaje;
     } else {
         const r = await fetch('../api/tareas.php',{
             method : "GET",
@@ -33,7 +32,7 @@ boton.addEventListener('click', async (evento) => {
         if(contenido.tareas.length > 0) {
             for(const tarea of contenido.tareas) {
                 const nuevaLinea = document.createElement('li');
-                nuevaLinea.textContent = tarea;
+                nuevaLinea.textContent = `Id: ${tarea.id}, titulo: ${tarea.titulo}`;
                 lista.appendChild(nuevaLinea);
             }
         } else {
