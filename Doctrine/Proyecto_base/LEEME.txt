@@ -1,0 +1,15 @@
+PROYECTO BASE · UD5 · DOCTRINE ORM
+
+Requisitos: PHP 8.2 o superior con pdo_mysql y mbstring, Composer 2
+y acceso al MySQL Server del aula mediante MySQL Workbench.
+
+Sigue Instalacion_Doctrine_ORM.pdf. Encontrarás los pasos para comprobar
+el entorno, crear ud5_doctrine en Workbench, instalar y configurar el proyecto.
+
+Prueba final desde esta carpeta:
+    php comprobar.php
+    Conexión Doctrine OK (ud5_doctrine)
+
+Continúa con la guía de apoyo y los ejercicios. Empieza src/Entity con Curso.
+En E05 crearás una segunda base, ud5_doctrine_rel, para las dos entidades.
+Guarda composer.json y composer.lock. vendor/ se genera al instalar.
