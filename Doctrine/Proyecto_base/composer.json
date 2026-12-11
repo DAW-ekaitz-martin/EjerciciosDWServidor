@@ -6,7 +6,7 @@
         "php": "^8.2",
         "ext-pdo_mysql": "*",
         "ext-mbstring": "*",
-        "doctrine/orm": "~3.6.0",
+        "doctrine/orm": "~3.8.0",
         "doctrine/dbal": "^4",
         "symfony/cache": "^7.4"
     },

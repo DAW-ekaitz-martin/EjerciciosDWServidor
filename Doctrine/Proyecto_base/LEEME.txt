@@ -1,15 +1,18 @@
-PROYECTO BASE · UD5 · DOCTRINE ORM
+PROYECTO BASE · UD5 · XAMPP Y DOCTRINE
 
-Requisitos: PHP 8.2 o superior con pdo_mysql y mbstring, Composer 2
-y acceso al MySQL Server del aula mediante MySQL Workbench.
+1. Inicia Apache en XAMPP. Abre la conexión del aula en MySQL
+   Workbench y ejecuta ud5_doctrine.sql en un esquema de prácticas vacío.
+2. Copia Proyecto_base como C:\xampp\htdocs\tema5, incluido .htaccess.
+   Abre PowerShell en esa carpeta y usa el PHP de XAMPP para Composer:
+       $env:Path = "C:\xampp\php;$env:Path"
+       composer install
+       Copy-Item config.example.php config.local.php
+3. En config.local.php, usa el host, puerto, usuario y contraseña
+   de tu conexión de Workbench. El esquema por defecto es doctrine.
+4. Abre http://localhost/tema5/public/comprobar.php en el navegador.
+   Deben aparecer los recuentos 4, 6, 2 y 4 y Mikel · Athletic Club.
 
-Sigue Instalacion_Doctrine_ORM.pdf. Encontrarás los pasos para comprobar
-el entorno, crear ud5_doctrine en Workbench, instalar y configurar el proyecto.
-
-Prueba final desde esta carpeta:
-    php comprobar.php
-    Conexión Doctrine OK (ud5_doctrine)
-
-Continúa con la guía de apoyo y los ejercicios. Empieza src/Entity con Curso.
-En E05 crearás una segunda base, ud5_doctrine_rel, para las dos entidades.
-Guarda composer.json y composer.lock. vendor/ se genera al instalar.
+Guarda el HTML y JavaScript en public/ y los endpoints en public/api/.
+Para probar tu página index.html, abre http://localhost/tema5/public/.
+Si Apache usa otro puerto, añádelo tras localhost en ambas URL.
+La guía de instalación explica los pasos y la guía práctica, los ejercicios.
