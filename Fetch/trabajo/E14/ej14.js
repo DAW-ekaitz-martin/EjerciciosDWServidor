@@ -6,6 +6,7 @@ const form = document.getElementById('form');
 const pError = document.getElementById('error-titulo');
 const inputTitulo = document.getElementById('titulo');
 
+
 boton.addEventListener('click', async (evento) => {
     evento.preventDefault();
     pEstado.textContent = "";

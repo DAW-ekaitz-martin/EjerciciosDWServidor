@@ -1,9 +1,10 @@
 <?php
     use App\Entity\Equipo;
     
-    $em = require __DIR__ . '../../../bootstrap.php';
-    require __DIR__ . '../api/_comun.php';
+    $em = require '../../../bootstrap.php';
+    require '../api/_comun.php';
 
+    header("Content-Type: application/json");
     $datos = json_decode(
         file_get_contents('php://input'),//Esto siempre es así, significa: coge los parametros del input enviado a php.
         true, 512, JSON_THROW_ON_ERROR
