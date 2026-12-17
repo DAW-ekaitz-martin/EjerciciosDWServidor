@@ -6,7 +6,7 @@
 
     header("Content-Type: application/json");
     $datos = json_decode(
-        file_get_contents('php://input'),//Esto siempre es así, significa: coge los parametros del input enviado a php.
+        file_get_contents('php://input'),//Esto siempre es así, significa: coge los parametros del input enviado a php. Es un array
         true, 512, JSON_THROW_ON_ERROR
     );
 

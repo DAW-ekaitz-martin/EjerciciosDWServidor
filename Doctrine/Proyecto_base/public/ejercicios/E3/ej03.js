@@ -20,5 +20,15 @@ boton.addEventListener('click', async (evento)=> {
             'ciudad' : ciudadAcambiar,
         })
     });
+    if(!r.ok) {
+        throw new Error('La petición de modificar la ciudad falló');
+    }
+    const cuerpo = await r.json();
+    if(cuerpo.codigo === 200) {
+        const parametro = new URLSearchParams({id:idAbuscar});
+        const getEquipo = await fetch(`../api/cambiarCiudad.php?${parametro}`);
+        //recibir contenido del php y mostrarlo.
+    }
+    
 
 })
